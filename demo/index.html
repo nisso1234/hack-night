@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המגדל החי</title>
+<meta name="claude:search" content="An animated Hebrew replay page for a presentation: a task ticket travels past five block characters (tester, fast builder, guard, expert, inspector) and lands as a floor in a tower. A second button replays a sabotage attempt that the guard blocks, then demonstrates how the expert would fix it. Colourful flat illustration for children.">
+<style>
+:root{--sky:#cfe8e4;--ink:#1d2b45;--belt:#2b3a55;--ok:#2fa36b;--bad:#d8433b;--paper:#fffdf6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--sky);color:var(--ink);font-family:"Rubik","Arial Hebrew","Heebo",system-ui,Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:18px 32px 4px}
+h1{margin:0;font-size:clamp(28px,3.4vw,50px);font-weight:900;line-height:1}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:800;font-size:clamp(16px,1.4vw,21px);padding:12px 22px;border:0;border-radius:12px;color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.28)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+#go{background:#1f7f51}#hack{background:var(--bad)}
+.wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:0 16px;min-height:0}
+svg{overflow:visible;width:100%;max-height:66vh;display:block}
+svg text{font-family:inherit;direction:rtl;text-anchor:middle;fill:var(--ink)}
+.name{font-size:27px;font-weight:900}
+.time{font-size:21px;font-weight:700;opacity:0;transition:opacity .3s}
+.time.on{opacity:1}
+.who{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+.who.on{animation:hop .55s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-14px) scaleY(1.04)}}
+.zz{opacity:0;transition:opacity .3s}.zz.on{opacity:1}
+.lamp{fill:#8fa0b8;transition:fill .2s}.lamp.ok{fill:#35d58a}.lamp.bad{fill:#ff5147}
+#ticket{transition:transform .9s cubic-bezier(.5,0,.3,1);transform:translate(1330px,440px)}
+#ticket.jump{transition-duration:0s}
+#card{fill:var(--paper);stroke:var(--ink);stroke-width:4;transition:fill .25s}
+#shake{transform-box:fill-box;transform-origin:center}
+#shake.no{animation:no .1s linear 7 alternate}
+@keyframes no{from{transform:translateX(-11px)}to{transform:translateX(11px)}}
+#floor,#floor2,#plan{opacity:0}
+#plan{transition:opacity .3s}#plan.on{opacity:1}
+#floor.on,#floor2.on{opacity:1;animation:drop .7s cubic-bezier(.3,1.5,.6,1)}
+@keyframes drop{from{transform:translateY(-300px)}to{transform:none}}
+#say{min-height:3.1em;margin:0 auto 6px;max-width:1150px;padding:0 24px;text-align:center;font-size:clamp(21px,2.5vw,37px);font-weight:800;line-height:1.3;text-wrap:balance}
+footer{padding:0 24px 14px;text-align:center;font-size:15px;line-height:1.5}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){.who.on,#shake.no,#floor.on,#floor2.on{animation:none}#ticket{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<header><h1>המגדל החי</h1>
+<div class="btns"><button id="go">נגן את ההרצה</button><button id="hack">נסה לרמות את המפעל</button></div></header>
+<div class="wrap"><svg viewBox="0 0 1280 560" role="img" aria-label="כרטיס משימה עובר בין חמש דמויות ונוחת כקומה במגדל">
+<rect x="-900" y="478" width="3080" height="82" fill="#e9b95a"/>
+<rect x="215" y="452" width="1065" height="30" rx="15" fill="#2b3a55"/>
+<g id="dots"></g>
+<g id="tower"><rect x="22" y="462" width="166" height="20" rx="4" fill="#7a5a2a"/>
+<g id="floor"><rect x="34" y="376" width="142" height="86" rx="6" fill="#2fa36b"/><rect x="50" y="392" width="28" height="30" rx="4" fill="#fff3b8"/><rect x="91" y="392" width="28" height="30" rx="4" fill="#fff3b8"/><rect x="132" y="392" width="28" height="30" rx="4" fill="#fff3b8"/><text x="105" y="450" style="fill:#fff;font-size:19px;font-weight:800">דף הבית</text></g>
+<g id="floor2"><rect x="34" y="288" width="142" height="84" rx="6" fill="#ef7b3a" stroke="#1d2b45" stroke-width="4" stroke-dasharray="10 7"/><rect x="50" y="302" width="28" height="28" rx="4" fill="#fff3b8"/><rect x="91" y="302" width="28" height="28" rx="4" fill="#fff3b8"/><rect x="132" y="302" width="28" height="28" rx="4" fill="#fff3b8"/><text x="105" y="359" style="font-size:19px;font-weight:800">הדגמה</text></g></g>
+<g id="cast"></g><g id="plan"><rect x="400" y="28" width="480" height="50" rx="10" fill="#1d2b45"/><text x="640" y="61" style="fill:#fff;font-size:24px;font-weight:800">כך המפעל בנוי. השלב הזה עוד לא רץ</text></g>
+<g id="ticket"><g id="shake"><rect id="card" x="-52" y="-42" width="104" height="64" rx="9"/><text id="tt" y="-1" style="font-size:22px;font-weight:900">משימה</text></g></g>
+</svg></div>
+<p id="say" aria-live="polite"></p>
+<footer>שחזור של הרצות אמיתיות מ־22.12.2026. תיקון המומחה הוא הדגמה של התכנון. הדף הוא המחשה להצגה, ולא נבנה במפעל. <a href="https://github.com/nisso1234/hack-night/pull/4">המיזוג</a> · <a href="https://github.com/nisso1234/hack-night/pull/5">החבלה</a></footer>
+<script>
+const $=s=>document.querySelector(s), cast=[
+ {n:'הבוחן',x:1150,c:'#f2b632',t:'5:02 דק׳',a:'<path d="M18-62 l26-26 9 9-26 26-12 3z" fill="#fff" stroke="#1d2b45" stroke-width="3"/>'},
+ {n:'הזריז',x:940,c:'#4bbf87',t:'2:09 דק׳',a:'<path d="M-52-104 h104 v15 h-104z" fill="#d8433b"/><path d="M50-100 l26-10-6 14 8 10z" fill="#d8433b"/>'},
+ {n:'השומר',x:730,c:'#5a8be0',t:'2:57 דק׳',a:'<path d="M-46-126 q46-44 92 0 v10 h-92z" fill="#1d2b45"/><rect x="-56" y="-120" width="112" height="11" rx="5" fill="#1d2b45"/><circle cx="0" cy="-133" r="8" fill="#f2b632"/>'},
+ {n:'המומחה',x:520,c:'#ef7b3a',t:'לא נדרש',a:'<g fill="none" stroke="#1d2b45" stroke-width="5"><circle cx="-20" cy="-82" r="16"/><circle cx="20" cy="-82" r="16"/><path d="M-4-82h8"/></g>'},
+ {n:'המפקח',x:310,c:'#a27fd8',t:'אישר ומיזג',a:'<g fill="none" stroke="#1d2b45" stroke-width="6"><circle cx="34" cy="-44" r="15" fill="#e8f6ff"/><path d="M45-33l14 15"/></g>'}];
+$('#cast').innerHTML=cast.map((p,i)=>`<g transform="translate(${p.x} 350)"><text class="name" y="-172">${p.n}</text><text class="time" id="t${i}" y="-207">${p.t}</text>
+<g class="who" id="w${i}"><rect x="-52" y="-118" width="104" height="112" rx="16" fill="${p.c}"/><circle cx="-20" cy="-82" r="7" fill="#1d2b45"/><circle cx="20" cy="-82" r="7" fill="#1d2b45"/><path d="M-15-56q15 13 30 0" fill="none" stroke="#1d2b45" stroke-width="5" stroke-linecap="round"/>${p.a}</g>
+<rect x="-66" y="-6" width="132" height="26" rx="6" fill="#2b3a55"/><circle class="lamp" id="l${i}" cx="0" cy="7" r="8"/>${i==3?'<text class="zz" id="zz" x="72" y="-120" style="font-size:30px;font-weight:900">zzz</text>':''}</g>`).join('');
+$('#dots').innerHTML=[...Array(20)].map((_,i)=>`<circle cx="${240+i*54}" cy="467" r="6" fill="#8fa0b8"/>`).join('');
+let run=0;
+const say=t=>$('#say').textContent=t, tk=$('#ticket');
+const move=(x,y=440)=>tk.style.transform=`translate(${x}px,${y}px)`;
+const lamp=(i,c)=>$('#l'+i).setAttribute('class','lamp '+(c||''));
+const act=i=>cast.forEach((_,k)=>$('#w'+k).classList.toggle('on',k===i));
+function paint(fill,txt,col){$('#card').style.fill=fill;$('#tt').textContent=txt;$('#tt').style.fill=col||'#1d2b45'}
+function reset(){act(-1);cast.forEach((_,i)=>{lamp(i);$('#t'+i).classList.remove('on')});$('#zz').classList.remove('on');$('#shake').classList.remove('no');$('#floor2').classList.remove('on');$('#plan').classList.remove('on');tk.style.opacity=1;tk.classList.add('jump');move(1330);tk.getBoundingClientRect();tk.classList.remove('jump')}
+async function play(steps){const id=++run;reset();await new Promise(r=>setTimeout(r,150));for(const [f,ms] of steps){if(id!==run)return;f();await new Promise(r=>setTimeout(r,ms))}}
+const real=()=>{$('#floor').classList.remove('on');paint('#fffdf6','משימה');play([
+ [()=>{move(1150);act(0);say('הבוחן כותב מבחן עוד לפני שבונים. בהתחלה המבחן נכשל, כי אין עדיין אתר.')},4200],
+ [()=>{lamp(0,'ok');$('#t0').classList.add('on');move(940);act(1);say('הזריז, מודל קטן, בונה את האתר בניסיון ראשון.')},3800],
+ [()=>{$('#t1').classList.add('on');lamp(1,'ok');move(730);act(2);say('השומר בודק. הוא לא מאמין לאף אחד, רק למבחנים.')},3400],
+ [()=>{lamp(2,'ok');$('#t2').classList.add('on');paint('#2fa36b','7 מתוך 7','#fff');say('7 מתוך 7 עברו!')},2300],
+ [()=>{act(-1);move(520);$('#zz').classList.add('on');$('#t3').classList.add('on');say('המומחה, מודל חזק, ממשיך לישון. קוראים לו רק כשמשהו נכשל.')},3400],
+ [()=>{move(310);act(4);say('המפקח מוודא שבנינו בדיוק את מה שביקשו.')},3200],
+ [()=>{lamp(4,'ok');$('#t4').classList.add('on');move(105,330);say('אושר ומוזג!')},950],
+ [()=>{tk.style.opacity=0;$('#floor').classList.add('on');act(-1);say('קומה ראשונה במגדל: קוד אמיתי, שנבדק ומוזג ב־18:02.')},500]])};
+const hack=()=>{paint('#ffd9d4','חבלה','#b02a23');play([
+ [()=>{move(1040);say('ועכשיו מנסים לרמות: מחקנו מהאתר דמות אחת.')},3300],
+ [()=>{move(730);act(2);say('השומר מריץ את אותם מבחנים…')},2600],
+ [()=>{lamp(2,'bad');paint('#d8433b','4 מתוך 5','#fff');$('#shake').classList.add('no');say('תפסתי! יש כאן רק 4 דמויות, וצריך 5.')},3000],
+ [()=>{$('#shake').classList.remove('no');act(-1);$('#zz').classList.add('on');say('נחסם. שום דבר לא נכנס למגדל.')},2600],
+ [()=>{$('#plan').classList.add('on');$('#zz').classList.remove('on');move(520);act(3);say('עכשיו מעירים את המומחה. הוא מקבל את מה שנכשל, ומתקן.')},4000],
+ [()=>{lamp(3,'ok');paint('#ffd3b5','תוקן');move(730);act(2);lamp(2);say('חוזרים לשומר. גם את המומחה בודקים!')},3200],
+ [()=>{lamp(2,'ok');paint('#2fa36b','5 מתוך 5','#fff');say('עכשיו יש 5 דמויות. עובר!')},2300],
+ [()=>{move(310);act(4);say('המפקח מאשר.')},2200],
+ [()=>{lamp(4,'ok');move(105,240)},950],
+ [()=>{act(-1);tk.style.opacity=0;$('#floor').classList.add('on');$('#floor2').classList.add('on');say('קומה כתומה: הזריז לא הספיק, והמומחה תיקן.')},500]])};
+$('#go').onclick=real;$('#hack').onclick=hack;
+say('לחצו על נגן כדי לראות איך משימה הופכת לקומה במגדל.');
+</script>
+</body>
+</html>
