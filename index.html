@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="he">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>המגדל</title>
+    <style>
+      :root {
+        --bg: #fff7fb;
+        --card: #ffffff;
+        --ink: #1f2a44;
+        --accent: #6d5efc;
+        --ground: #e8f7ef;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+          "Segoe UI Emoji";
+        direction: rtl;
+        background: radial-gradient(1200px 600px at 50% 0%, #fff, var(--bg));
+        color: var(--ink);
+        overflow-x: hidden;
+      }
+
+      .page {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 18px 14px 26px;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        font-size: 34px;
+        margin: 10px 0 6px;
+        letter-spacing: 0.2px;
+      }
+
+      .tagline {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0;
+        color: var(--accent);
+      }
+
+      .panel {
+        background: linear-gradient(180deg, #ffffff, #fbfbff);
+        border: 1px solid rgba(109, 94, 252, 0.18);
+        border-radius: 18px;
+        padding: 14px;
+      }
+
+      ol.characters {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      @media (max-width: 820px) {
+        ol.characters {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      li.character {
+        background: var(--card);
+        border-radius: 14px;
+        padding: 12px 10px;
+        border: 1px solid rgba(31, 42, 68, 0.08);
+        min-width: 0;
+      }
+
+      .name {
+        font-size: 18px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        text-align: center;
+      }
+
+      .explanation {
+        font-size: 16px;
+        line-height: 1.35;
+        text-align: center;
+      }
+
+      .tower-wrap {
+        margin-top: 14px;
+      }
+
+      .tower-ground {
+        width: 100%;
+        min-height: 170px;
+        background: linear-gradient(180deg, #f1fff6, var(--ground));
+        border-radius: 16px;
+        border: 2px dashed rgba(23, 163, 76, 0.25);
+        position: relative;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page">
+      <header>
+        <h1>המגדל</h1>
+        <p class="tagline">כל קומה היא קוד שעבר מבחן</p>
+      </header>
+
+      <section class="panel" aria-label="דמויות">
+        <ol class="characters" aria-label="רשימת הדמויות">
+          <li class="character" aria-label="הבוחן">
+            <div class="name">הבוחן</div>
+            <div class="explanation">הוא בודק שכל רעיון עומד בדרישות בצורה ברורה.</div>
+          </li>
+          <li class="character" aria-label="הזריז">
+            <div class="name">הזריז</div>
+            <div class="explanation">הוא מתקדם מהר, בלי לדלג על צעדי הבדיקה החשובים.</div>
+          </li>
+          <li class="character" aria-label="השומר">
+            <div class="name">השומר</div>
+            <div class="explanation">הוא שומר על כללים ומונע טעויות מיותרות לאורך הדרך.</div>
+          </li>
+          <li class="character" aria-label="המומחה">
+            <div class="name">המומחה</div>
+            <div class="explanation">הוא מסביר בחוכמה מה נכון, כדי שכולם יבינו.</div>
+          </li>
+          <li class="character" aria-label="המפקח">
+            <div class="name">המפקח</div>
+            <div class="explanation">הוא מוודא שהתוצאה תקינה לפני שממשיכים הלאה.</div>
+          </li>
+        </ol>
+
+        <div class="tower-wrap">
+          <div class="tower-ground" role="region" aria-label="אזור קרקע"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
